@@ -1,14 +1,12 @@
 import './App.css'
 import axios from 'axios'
-import {useState} from "react";
+
 
 function App() {
-    const [loading, toggleLoading] = useState(false)
-    const [error, toggleError] = useState(false)
 
 
-    async function fetchBlogposts() {
-        toggleLoading(true);
+    async function Blogposts() {
+
         try {
             const result = await axios.get('https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts', {
                 headers: {
@@ -19,14 +17,14 @@ function App() {
             console.log(result.data);
         } catch (error) {
             console.error(error);
-            toggleError(true);
         } finally {
-            toggleLoading(false);
+            console.log()
+
         }
     }
 
-    async function fetchBlogpost() {
-        toggleLoading(true)
+    async function Blogpost() {
+
         try {
             const result = await axios.get('https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts/6', {
                 headers: {
@@ -37,25 +35,26 @@ function App() {
             console.log(result.data);
         } catch (error) {
             console.error(error);
-            toggleError(true)
+
         } finally {
-            toggleLoading(false);
+            console.log()
+
         }
     }
 
-    async function fetchNewBlogpost() {
-        toggleLoading(true)
+    async function NewBlogpost() {
+
         try {
             const result = await axios.post("https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts",
                 {
-                    "title": "string ",
-                    "subtitle": "string",
-                    "content": "string",
-                    "created": 0,
-                    "author": "string",
-                    "readTime": 0,
+                    "title": "Wat gebruiker heeft ingevuld",
+                    "subtitle": "Wat gebruiker heeft ingevuld",
+                    "content": "Wat gebruiker heeft ingevuld, in dit geval minder dan 100 woorden",
+                    "created": "2023-09-21T09:30:00Z",
+                    "author": "voornaam achternaam",
+                    "readTime": 1,
                     "comments": 0,
-                    "shares": 0
+                    "shares": 0,
                 },
                 {
                     headers: {
@@ -66,34 +65,83 @@ function App() {
                 });
             console.log(result.data);
         } catch (error) {
-            console.error(error);
-            toggleError(true);
+            console.error("sorry er gaat iet mis");
+
         } finally {
-            toggleLoading(false);
+            console.log("blogpost succesvol geupload")
+
         }
     }
 
+    async function DeleteBlogpost() {
+
+        try {
+            const result = await axios.delete("https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts/16", {
+                headers: {
+                    'novi-education-project-id':'cef3eb7c-19dd-4b51-b681-43e26cc8a99d',
+                }
+            });
+            console.log(result.data);
+        } catch (error) {
+            console.error("Sorry er gaat iets mis");
+
+        } finally {
+            console.log("blogpost succesvol verwijderd")
+
+
+        }
+    }
+
+    async function ChangeSubtitleBlogpost() {
+
+        try {
+            const result = await axios.put("https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts/1",
+                {
+                    "id": "1",
+                    "title": "De smaken van Italië",
+                    "subtitle": "Een culinaire reis door Bella Italia",
+                    "content": "Italië, het land van heerlijke pasta, pizza en gelato, is een culinair paradijs dat elke fijnproever moet ervaren. In deze blog nemen we je mee op een smakelijke reis door Bella Italia. Ontdek de geheimen achter de perfecte risotto, leer hoe je zelfgemaakte pasta maakt en proef de verrukkelijke regionale gerechten van Noord tot Zuid. Bereid je voor om je smaakpapillen te verwennen in de keuken van de laarsvormige natie.",
+                    "created": "2023-09-21T09:30:00Z",
+                    "author": "Anna de Kok",
+                    "readTime": 5,
+                    "comments": 12,
+                    "shares": 8
+                },
+
+                {
+                    headers: {
+                        Accept: '*/*',
+                        'novi-education-project-id': 'cef3eb7c-19dd-4b51-b681-43e26cc8a99d',
+                        'Content-Type': 'application/json',
+                    }
+
+                });
+            console.log(result.data)
+        } catch (error) {
+            console.error("sorry er gaat iet mis");
+
+        } finally {
+            console.log("blogpost succesvol aangepast")
+
+        }
+    }
+
+
     return (
         <>
-            <div className="button-blogposts">
-            <button type="button" onClick={fetchBlogposts} disabled={loading === true}>Haal blogposts op</button>
-            {error && <p className="error-message">Er is iets misgegaan. Probeer het nog eens opnieuw.</p>}
-            {loading && <p className="loading-countries">De nieuwe blogpost wordt opgehaald</p>}
-            </div>
 
-        <div className="button-blogpost">
-            <button type="button" onClick={fetchBlogpost}disabled={loading === true}>Haal blogpost ID 6 op</button>
-            {error && <p className="error-message">Er is iets misgegaan. Probeer het nog eens opnieuw.</p>}
-            {loading && <p className="loading-countries">De nieuwe blogpost wordt opgehaald</p>}
-    </div>
+            <button type="button" onClick={Blogposts}>Haal blogposts op</button>
 
-    <div className="button-new-blogpost">
-            <button type="button" onClick={fetchNewBlogpost}disabled={loading === true}>Nieuwe blogpost</button>
-            {error && <p className="error-message">Er is iets misgegaan. Probeer het nog eens opnieuw.</p>}
-            {loading && <p className="loading-countries">De nieuwe blogpost wordt opgehaald</p>}
-</div>
-        </>
-    );
-}
+            <button type="button" onClick={Blogpost}>Haal 1 blogpost ID op</button>
+
+            <button type="button" onClick={NewBlogpost}>Nieuwe blogpost</button>
+
+            <button type="button" onClick={DeleteBlogpost}>Delete blogpost</button>
+
+            <button type="button" onClick={ChangeSubtitleBlogpost}>Gewijzigde blogpost</button>
+
+            </>
+            );
+            }
 
 export default App
